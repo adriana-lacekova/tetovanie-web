@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galéria - Tetovanie v Martine</title>
+<style>
+    body {
+        margin: 0;
+        padding: 40px 20px;
+        background-color: #111111;
+        color: rgb(225, 245, 9);
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    h1 {
+        margin-bottom: 10px;
+        font-weight: 300;
+        letter-spacing: 2px;
+        text-align: center;
+    }
+
+    /* Štýl pre nový podnadpis */
+    .sub-heading {
+        margin-top: 0;
+        margin-bottom: 40px;
+        font-size: 1.1rem;
+        font-weight: 300;
+        color: #b0b0b0;
+        letter-spacing: 1px;
+        text-align: center;
+    }
+
+    .gallery-container {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        max-width: 1200px;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        background-color: #1a1a1a;
+        border-radius: 8px;
+        overflow: hidden;
+        width: 30%;
+        min-width: 250px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Efekt pri prejdení myšou na kartu */
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(225, 245, 9, 0.4);
+    }
+
+    .card img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        display: block;
+        transition: filter 0.3s ease;
+    }
+
+    .card:hover img {
+        filter: brightness(1.15) saturate(1.2);
+    }
+
+    .card-text {
+        padding: 20px;
+        text-align: center;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .card-text h3 {
+        margin: 0 0 10px 0;
+        font-size: 1.2rem;
+        color: rgb(225, 245, 9);
+    }
+
+    .card-text p {
+        margin: 0 0 20px 0;
+        font-size: 0.95rem;
+        color: #b0b0b0;
+    }
+
+    /* Žltý gombík pod každou kartou */
+    .btn-choose {
+        display: block;
+        width: 80%;
+        margin: 0 auto 20px auto;
+        padding: 10px 0;
+        color: rgb(16, 16, 16);
+        background-color: rgb(225, 245, 9);
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+        text-align: center;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-choose:hover {
+        background-color: rgb(200, 218, 5);
+    }
+</style>
+</head>
+<body>
+
+    <h1>Tvoj nápad, ich ruky</h1>
+    <h2 class="sub-heading">Spoznaj našich tatérov a vyber si svojho favorita</h2>
+
+    <div class="gallery-container">
+        <!-- Prvá karta - Lukáš -->
+        <div class="card">
+            <div>
+                <img src="chlapec.jpg" alt="Lukáš">
+                <div class="card-text">
+                    <h3>Lukáš</h3>
+                    <p>Špecialista na Old School a tradičné tetovania. Vypije viac kávy ako tvoja celá rodina a počas tetovania ti povie tie najlepšie historky.</p>
+                </div>
+            </div>
+            <a href="lukas.html" class="btn-choose">Vyberám si ťa</a>
+        </div>
+
+        <!-- Druhá karta - Denisa -->
+        <div class="card">
+            <div>
+                <img src="dievca.jpg" alt="Denisa">
+                <div class="card-text">
+                    <h3>Denisa</h3>
+                    <p>Kráľovná štýlu Fine Line a minimalistických tetovaní. Má jemnú ruku, takže pri nej zaspávajú aj tí najväčší chlapi.</p>
+                </div>
+            </div>
+            <a href="denisa.html" class="btn-choose">Vyberám si ťa</a>
+        </div>
+
+        <!-- Tretia karta - Tomáš -->
+        <div class="card">
+            <div>
+                <img src="muz.jpg" alt="Tomáš">
+                <div class="card-text">
+                    <h3>Tomáš</h3>
+                    <p>Temnota a realizmus. Hovorí málo, ale jeho ihla rozpráva príbehy. Ak hľadáš brutalitu v detailoch, sadáš si do jeho kresla.</p>
+                </div>
+            </div>
+            <a href="tomas.html" class="btn-choose">Vyberám si ťa</a>
+        </div>
+    </div>
+
+</body>
+</html>

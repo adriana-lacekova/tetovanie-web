@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tetovanie v Martine</title>
+<style>
+    /* Zablokovanie scrollovania a roztiahnutie pozadia na celú obrazovku */
+    html, body {
+        margin: 0;
+        padding: 0;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        
+        background-image: url('body.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    /* Box s textom - zmenené na elegantnú bielu s výraznejším tieňom */
+    .text-box {
+        position: absolute;
+        top: 52%;
+        right: 1%;
+        
+        color: #ffffff; /* Čistá biela */
+        font-size: 2.8rem;
+        font-weight: 300;
+        text-align: left;
+        line-height: 1.2;
+        max-width: 40%;
+        text-shadow: 3px 3px 8px rgba(0,0,0,0.9); /* Silnejší tieň, aby biela nekričala, ale bola čitateľná všade */
+    }
+
+    /* Samostatné rezervačné tlačidlo (žlté pozadie, čierny text) */
+    .btn-rezervacia {
+        position: absolute;
+        top: 73%;
+        right: 11%;
+        
+        display: inline-block;
+        padding: 12px 28px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        
+        color: rgb(16, 16, 16);
+        background-color: rgb(225, 245, 9);
+        
+        border: 2px solid rgb(225, 245, 9);
+        border-radius: 4px;
+        text-decoration: none;
+        box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+        z-index: 10;
+    }
+
+    .btn-rezervacia:hover {
+        background-color: white;
+        border-color: white;
+        color: black;
+    }
+
+    @media (max-width: 768px) {
+        .text-box {
+            font-size: 1.8rem;
+            right: 5%;
+            max-width: 80%;
+        }
+        .btn-rezervacia {
+            top: 75%;
+            right: 10%;
+            font-size: 1rem;
+            padding: 10px 22px;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <div class="text-box">
+        ŽIVOT JE PRÍLIŠ KRÁTKY<br>
+        NA ČISTÚ KOŽU.
+    </div>
+
+    <a href="podstranka.html" class="btn-rezervacia">Rezervuj si svoju ihlu</a>
+
+</body>
+</html>

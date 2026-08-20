@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rezervácia potvrdená | Tetovanie</title>
+<style>
+    body { 
+        background-color: #111; 
+        color: #fff; 
+        display: flex; 
+        justify-content: center; 
+        align-items: center; 
+        height: 100vh; 
+        margin: 0; 
+        font-family: sans-serif; 
+    }
+    .box { 
+        background: #1a1a1a; 
+        padding: 40px; 
+        border-radius: 8px; 
+        text-align: center; 
+        border: 1px solid #333; 
+        max-width: 450px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    h2 { 
+        color: rgb(225, 245, 9); 
+        margin-top: 0;
+    }
+    p {
+        color: #bbb;
+        line-height: 1.5;
+    }
+    .btn { 
+        display: inline-block; 
+        margin-top: 20px; 
+        padding: 12px 25px; 
+        background: rgb(225, 245, 9); 
+        color: #000; 
+        text-decoration: none; 
+        border-radius: 4px; 
+        font-weight: bold; 
+        transition: opacity 0.2s;
+    }
+    .btn:hover {
+        opacity: 0.85;
+    }
+</style>
+
+<script>
+    // Zabezpečí, že šípka späť nepošle užívateľa naspäť do odoslaného formulára
+    window.history.replaceState(null, "", "index.html");
+    window.onpopstate = function () {
+        window.location.href = "tetovanie.html";
+    };
+</script>
+</head>
+<body>
+    <div class="box">
+        <h2>Rezervácia prijatá!</h2>
+        <p>Tvoja žiadosť o termín bola úspešne odoslaná. Čoskoro sa ti ozvem, aby sme prebrali detaily tvojho motívu.</p>
+        <a href="tetovanie.html" class="btn">Návrat na úvodnú stránku</a>
+    </div>
+</body>
+</html>

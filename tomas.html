@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tomáš - Tetovanie v Martine</title>
+<style>
+    body {
+        margin: 0;
+        padding: 40px 20px;
+        background-color: #111111;
+        color: #ffffff;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .content-box {
+        max-width: 900px;
+        width: 100%;
+        background-color: #1a1a1a;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        text-align: center;
+    }
+
+    /* Nadpis sekcie */
+    .section-title {
+        margin-top: 10px;
+        margin-bottom: 8px;
+        font-size: 2rem;
+        font-weight: 300;
+        letter-spacing: 2px;
+        color: rgb(225, 245, 9);
+    }
+
+    /* Podnadpis - teraz bližšie k nadpisu */
+    .sub-text {
+        color: #b0b0b0;
+        font-size: 1.05rem;
+        margin-top: 0;
+        margin-bottom: 25px;
+    }
+
+    /* Kontajner pre 3 karty */
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    /* Štýl karty s efektom prechodu */
+    .card {
+        background-color: #222222;
+        border-radius: 6px;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Efekt pri prejdení myšou - nadskoknutie a žltý žiariaci tieň */
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(225, 245, 9, 0.4);
+    }
+
+    .gallery-grid img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        display: block;
+        transition: filter 0.3s ease;
+    }
+
+    /* Rozsvietenie fotky pri prejdení myšou */
+    .card:hover img {
+        filter: brightness(1.15) saturate(1.2);
+    }
+
+    /* Responsívnosť pre mobily - karty pod sebou */
+    @media (max-width: 768px) {
+        .gallery-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Kontajner pre tlačidlá, aby držali pokope */
+    .buttons-container {
+        width: 100%;
+        max-width: 900px;
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+    }
+    
+   .btn-back {
+        margin-top: 30px;
+        position: relative; 
+        left: -32px;
+        display: inline-block;
+        padding: 10px 24px;
+        color: rgb(16, 16, 16);
+        background-color: rgb(225, 245, 9);
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-back:hover {
+        background-color: rgb(200, 218, 5);
+    }
+
+    .btn-next {
+        margin-top: 30px;
+        position: relative;
+        right: -27px;
+        display: inline-block;
+        padding: 10px 24px;
+        color: rgb(16, 16, 16);
+        background-color: rgb(225, 245, 9);
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-next:hover {
+        background-color: rgb(200, 218, 5);
+    }
+</style>
+</head>
+<body>
+
+    <div class="content-box">
+        <!-- Nadpis a tesne pod ním podnadpis -->
+        <h2 class="section-title">Tomášov odkaz</h2>
+        <p class="sub-text">Ukážka charakteristickej tvorby a štýlu tetovaní.</p>
+
+        <!-- Galéria 3 kariet -->
+        <div class="gallery-grid">
+            <a href="tomas brutal.jpg" class="card">
+                <img src="tomas brutal.jpg" alt="tomas brutal 1">
+            </a>
+            <a href="tomas brutal 2.jpg" class="card">
+                <img src="tomas brutal 2.jpg" alt="tomas brutal 2">
+            </a>
+            <a href="tomas brutal 3.jpg" class="card">
+                <img src="tomas brutal 3.jpg" alt="tomas brutal 3">
+            </a>
+        </div>
+    </div>
+
+    <!-- Kontajner pre tlačidlá -->
+    <div class="buttons-container">
+        <a href="podstranka.html" class="btn-back">← Späť do galérie</a>
+        <a href="cennik.html" class="btn-next">Cenník →</a>
+    </div>
+
+</body>
+</html>

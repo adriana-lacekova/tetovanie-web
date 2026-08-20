@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cenník - Tetovanie v Martine</title>
+<style>
+    body {
+        margin: 0;
+        padding: 40px 20px;
+        background-color: #111111;
+        color: #ffffff;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .content-box {
+        max-width: 900px;
+        width: 100%;
+        background-color: #1a1a1a;
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    /* Žltý nadpis cenníka */
+    .section-title {
+        margin-top: 0;
+        margin-bottom: 35px;
+        font-size: 2.3rem;
+        font-weight: 300;
+        font-style: italic;
+        letter-spacing: 2px;
+        color: rgb(225, 245, 9);
+        text-align: center;
+    }
+
+    /* Štýl pre cenník v štýle obrázka */
+    .price-list {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        margin-bottom: 20px;
+    }
+
+    .price-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        font-size: 1.15rem;
+        font-style: italic;
+    }
+
+    .price-service {
+        color: #ffffff;
+        background-color: #1a1a1a;
+        padding-right: 8px;
+        z-index: 1;
+    }
+
+    /* Bodky medzi názvom a cenou */
+    .price-dots {
+        flex-grow: 1;
+        border-bottom: 1px dotted #777777;
+        margin: 0 5px;
+        position: relative;
+        top: -4px;
+    }
+
+    .price-tag {
+        color: rgb(225, 245, 9);
+        background-color: #1a1a1a;
+        padding-left: 8px;
+        z-index: 1;
+        white-space: nowrap;
+        font-weight: bold;
+    }
+
+    /* Kontajner pre tlačidlá */
+    .buttons-container {
+        width: 100%;
+        max-width: 900px;
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+    }
+    
+    .btn-back {
+        margin-top: 30px;
+        position: relative; 
+        left: -32px;
+        display: inline-block;
+        padding: 10px 24px;
+        color: rgb(16, 16, 16);
+        background-color: rgb(225, 245, 9);
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-back:hover {
+        background-color: rgb(200, 218, 5);
+    }
+
+    .btn-next {
+        margin-top: 30px;
+        position: relative;
+        right: -27px;
+        display: inline-block;
+        padding: 10px 24px;
+        color: rgb(16, 16, 16);
+        background-color: rgb(225, 245, 9);
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-next:hover {
+        background-color: rgb(200, 218, 5);
+    }
+
+    /* Responsívność pre mobily */
+    @media (max-width: 600px) {
+        .price-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+        .price-dots {
+            display: none;
+        }
+        .price-tag {
+            padding-left: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <div class="content-box">
+        <h2 class="section-title">Cenník služieb</h2>
+
+        <div class="price-list">
+            <div class="price-item">
+                <span class="price-service">Minimálna cena za tetovanie</span>
+                <span class="price-dots"></span>
+                <span class="price-tag">30 €</span>
+            </div>
+            <div class="price-item">
+                <span class="price-service">Hodinová sadzba (práca v štúdiu)</span>
+                <span class="price-dots"></span>
+                <span class="price-tag">50 € / hod.</span>
+            </div>
+            <div class="price-item">
+                <span class="price-service">Konzultácia a návrh tetovania</span>
+                <span class="price-dots"></span>
+                <span class="price-tag">0 €</span>
+            </div>
+            <div class="price-item">
+                <span class="price-service">Malé minimalistické tetovanie (do 5 cm)</span>
+                <span class="price-dots"></span>
+                <span class="price-tag">40 €</span>
+            </div>
+            <div class="price-item">
+                <span class="price-service">Väčšie projekty / Celodenné sedenie</span>
+                <span class="price-dots"></span>
+                <span class="price-tag">250 €</span>
+            </div>
+            <div class="price-item">
+                <span class="price-service">Krytie starého tetovania (Cover-up)</span>
+                <span class="price-dots"></span>
+                <span class="price-tag">60 €</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tlačidlá: Pokračuje na objednanie -->
+    <div class="buttons-container">
+        <a href="tomas.html" class="btn-back">← Späť</a>
+        <a href="objednanie.html" class="btn-next">Objednanie →</a>
+    </div>
+
+</body>
+</html>

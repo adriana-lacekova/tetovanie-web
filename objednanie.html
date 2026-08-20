@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Objednanie - Tetovanie v Martine</title>
+<style>
+    body {
+        margin: 0;
+        padding: 40px 20px;
+        background-color: #111111;
+        color: #ffffff;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .content-box {
+        max-width: 900px;
+        width: 100%;
+        background-color: #1a1a1a;
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    .section-title {
+        margin-top: 0;
+        margin-bottom: 25px;
+        font-size: 2.3rem;
+        font-weight: 300;
+        font-style: italic;
+        letter-spacing: 2px;
+        color: rgb(225, 245, 9);
+        text-align: center;
+    }
+
+    p {
+        color: #b0b0b0;
+        line-height: 1.6;
+        font-size: 1.05rem;
+        text-align: center;
+    }
+
+    .booking-section {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        margin-top: 30px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        text-align: left;
+    }
+
+    label {
+        color: rgb(225, 245, 9);
+        font-weight: 300;
+        font-style: italic;
+    }
+
+    input[type="text"], select {
+        padding: 12px;
+        border-radius: 6px;
+        border: 1px solid #444;
+        background-color: #222;
+        color: #fff;
+        font-size: 1rem;
+    }
+
+    select option {
+        background-color: #222;
+        color: #fff;
+    }
+
+    /* Vizuálny kalendár štýly */
+    .calendar-container {
+        background-color: #222;
+        border-radius: 8px;
+        padding: 20px;
+        border: 1px solid #444;
+    }
+
+    .calendar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .calendar-header button {
+        background: none;
+        border: 1px solid rgb(225, 245, 9);
+        color: rgb(225, 245, 9);
+        padding: 5px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .calendar-header button:hover {
+        background-color: rgb(225, 245, 9);
+        color: #111;
+    }
+
+    .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        text-align: center;
+    }
+
+    .calendar-day-name {
+        font-size: 0.85rem;
+        color: #888;
+        font-weight: bold;
+        padding-bottom: 5px;
+    }
+
+    .calendar-day {
+        padding: 10px 0;
+        border-radius: 4px;
+        font-size: 0.95rem;
+        background-color: #2a2a2a;
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .calendar-day:hover:not(.disabled) {
+        background-color: #444;
+        color: rgb(225, 245, 9);
+    }
+
+    .calendar-day.disabled {
+        color: #555;
+        background-color: #1a1a1a;
+        cursor: not-allowed;
+    }
+
+    .calendar-day.selected {
+        background-color: rgb(225, 245, 9);
+        color: #111;
+        font-weight: bold;
+    }
+
+    /* Výber časových slotov */
+    .slots-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .time-slot {
+        padding: 10px;
+        text-align: center;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+    }
+
+    .time-slot.free {
+        background-color: #222;
+        color: rgb(225, 245, 9);
+        border: 1px solid rgb(225, 245, 9);
+    }
+
+    .time-slot.free:hover {
+        background-color: rgb(225, 245, 9);
+        color: #111;
+    }
+
+    .time-slot.booked, .time-slot.restricted {
+        background-color: #2a1a1a;
+        color: #666;
+        border: 1px solid #444;
+        cursor: not-allowed;
+        text-decoration: line-through;
+    }
+
+    .time-slot.selected {
+        background-color: rgb(225, 245, 9);
+        color: #111;
+        box-shadow: 0 0 10px rgba(225, 245, 9, 0.6);
+        text-decoration: none;
+    }
+
+    .btn-confirm {
+        margin-top: 10px;
+        width: 100%;
+        padding: 14px;
+        background-color: rgb(225, 245, 9);
+        color: rgb(16, 16, 16);
+        border: none;
+        border-radius: 6px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-confirm:hover {
+        background-color: rgb(200, 218, 5);
+    }
+
+    .buttons-container {
+        width: 100%;
+        max-width: 900px;
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+    }
+    
+    .btn-back {
+        margin-top: 30px;
+        position: relative; 
+        left: -32px;
+        display: inline-block;
+        padding: 10px 24px;
+        color: rgb(16, 16, 16);
+        background-color: rgb(225, 245, 9);
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-back:hover {
+        background-color: rgb(200, 218, 5);
+    }
+
+    /* Štýl pre pridaný obrázok nohy.jpg na úspešnej obrazovke */
+    .success-image {
+        display: block;
+        max-width: 300px;
+        width: 100%;
+        height: auto;
+        margin: 25px auto;
+        border-radius: 6px;
+        border: 1px solid #444;
+    }
+</style>
+</head>
+<body>
+
+    <div class="content-box">
+        <div id="booking-screen">
+            <h2 class="section-title">Vyber si svoj termín</h2>
+            <p>Zadaj meno a priezvisko, telefónne číslo, vyber veľkosť tetovania, zvoľ deň v kalendári a klikni na dostupný čas.</p>
+
+            <div class="booking-section">
+                <!-- Meno a priezvisko -->
+                <div class="form-group">
+                    <label for="client-name">Tvoje meno a priezvisko:</label>
+                    <input type="text" id="client-name" placeholder="napr. Peter Mrkvička" required>
+                </div>
+
+                <!-- Telefónne číslo -->
+                <div class="form-group">
+                    <label for="client-phone">Telefónne číslo:</label>
+                    <input type="text" id="client-phone" placeholder="napr. +421901234567" required>
+                </div>
+
+                <!-- Veľkosť tetovania -->
+                <div class="form-group">
+                    <label for="tattoo-size">Veľkosť tetovania:</label>
+                    <select id="tattoo-size" onchange="onSizeChange()" required>
+                        <option value="small">Malé (do 5 cm) </option>
+                        <option value="medium">Stredné (5 až 20 cm) – najneskôr do 13:00</option>
+                        <option value="large">Veľké (nad 20 cm) – iba ranný termín do 10:00</option>
+                    </select>
+                </div>
+
+                <!-- Vizuálny kalendár -->
+                <div class="form-group">
+                    <label>Vyber dátum z kalendára:</label>
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <button onclick="changeMonth(-1)">‹ Predchádzajúci</button>
+                            <span id="calendar-month-year" style="font-weight: bold; color: rgb(225, 245, 9);"></span>
+                            <button onclick="changeMonth(1)">Nasledujúci ›</button>
+                        </div>
+                        <div class="calendar-grid" id="calendar-days-grid"></div>
+                    </div>
+                </div>
+
+                <!-- Časové sloty -->
+                <div class="form-group">
+                    <label>Dostupné a obsadené časy:</label>
+                    <div id="slots-grid" class="slots-container">
+                        <span style="color: #777; font-style: italic;">Najskôr vyber deň v kalendári...</span>
+                    </div>
+                </div>
+
+                <button class="btn-confirm" onclick="confirmBooking()">Potvrdiť výber termínu</button>
+            </div>
+        </div>
+
+        <!-- Úspešná obrazovka -->
+        <div id="success-screen" style="display: none; text-align: left;">
+            <h2 class="section-title">Rezervácia bola úspešná!</h2>
+            <p style="text-align: left;">Tešíme sa na teba, <span id="res-name" style="color: rgb(225, 245, 9); font-weight: bold;"></span>. Tvoj termín na deň <span id="res-date" style="color: rgb(225, 245, 9); font-weight: bold;"></span> o <span id="res-time" style="color: rgb(225, 245, 9); font-weight: bold;"></span> bol úspešne rezervovaný.</p>
+            
+            <!-- Tu je pridaný obrázok nohy.jpg -->
+            <img src="nohy.jpg" alt="Ukážka tetovania na nohe" class="success-image">
+
+            <div style="margin-top: 30px; text-align: center; font-size: 1.2rem; color: rgb(225, 245, 9);">
+                V prípade potreby nás kontaktujte na tel: <strong>0950 554 773</strong>
+            </div>
+
+            <!-- Tlačidlo na manuálny návrat na hlavnú stránku -->
+            <div style="margin-top: 40px; text-align: center;">
+                <a href="tetovanie.html" class="btn-back" style="left: 0;">← Prejsť na hlavnú stránku</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="buttons-container" id="back-button-container">
+        <!-- Tlačidlo späť pred dokončením rezervácie -->
+        <a href="tetovanie.html" class="btn-back">← Späť na hlavnú stránku</a>
+    </div>
+
+<script>
+    let currentDate = new Date();
+    let selectedDateStr = null;
+    let selectedTime = null;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const maxDate = new Date();
+    maxDate.setFullYear(today.getFullYear() + 1);
+
+    function renderCalendar() {
+        const grid = document.getElementById('calendar-days-grid');
+        grid.innerHTML = '';
+
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+
+        const monthNames = ["Január", "Február", "Marec", "Apríl", "Máj", "Jún", "Júl", "August", "September", "Október", "November", "December"];
+        document.getElementById('calendar-month-year').innerText = `${monthNames[month]} ${year}`;
+
+        const dayNames = ["Po", "Ut", "St", "Št", "Pi", "So", "Ne"];
+        dayNames.forEach(d => {
+            const div = document.createElement('div');
+            div.classList.add('calendar-day-name');
+            div.innerText = d;
+            grid.appendChild(div);
+        });
+
+        let firstDayIndex = new Date(year, month, 1).getDay();
+        firstDayIndex = (firstDayIndex === 0) ? 6 : firstDayIndex - 1;
+        const totalDays = new Date(year, month + 1, 0).getDate();
+
+        for (let i = 0; i < firstDayIndex; i++) {
+            grid.appendChild(document.createElement('div'));
+        }
+
+        for (let day = 1; day <= totalDays; day++) {
+            const dayDiv = document.createElement('div');
+            dayDiv.classList.add('calendar-day');
+            dayDiv.innerText = day;
+
+            const thisDate = new Date(year, month, day);
+            const dateFormatted = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+
+            if (thisDate < today || thisDate > maxDate) {
+                dayDiv.classList.add('disabled');
+            } else {
+                if (selectedDateStr === dateFormatted) {
+                    dayDiv.classList.add('selected');
+                }
+                dayDiv.onclick = function() {
+                    document.querySelectorAll('.calendar-day').forEach(d => d.classList.remove('selected'));
+                    dayDiv.classList.add('selected');
+                    selectedDateStr = dateFormatted;
+                    generateSlots(dateFormatted);
+                };
+            }
+            grid.appendChild(dayDiv);
+        }
+    }
+
+    function changeMonth(direction) {
+        currentDate.setMonth(currentDate.getMonth() + direction);
+        if (currentDate.getFullYear() < today.getFullYear() || (currentDate.getFullYear() === today.getFullYear() && currentDate.getMonth() < today.getMonth())) {
+            currentDate = new Date(today.getFullYear(), today.getMonth(), 1);
+        }
+        renderCalendar();
+    }
+
+    function onSizeChange() {
+        if (selectedDateStr) {
+            generateSlots(selectedDateStr);
+        }
+    }
+
+    function generateSlots(dateStr) {
+        const grid = document.getElementById('slots-grid');
+        grid.innerHTML = '';
+        selectedTime = null;
+
+        const size = document.getElementById('tattoo-size').value;
+        const allTimes = ["10:00", "11:30", "13:00", "14:30", "16:00", "17:30"];
+
+        allTimes.forEach(time => {
+            const slot = document.createElement('div');
+            slot.classList.add('time-slot');
+
+            const hour = parseInt(time.split(':')[0]);
+            let isRestricted = false;
+
+            if (size === 'large' && hour > 10) {
+                isRestricted = true;
+            } else if (size === 'medium' && hour > 13) {
+                isRestricted = true;
+            }
+
+            const isBooked = Math.random() > 0.6;
+
+            if (isRestricted) {
+                slot.classList.add('restricted');
+                slot.innerText = time + " (Nedostupné)";
+            } else if (isBooked) {
+                slot.classList.add('booked');
+                slot.innerText = time + " (Obsadené)";
+            } else {
+                slot.classList.add('free');
+                slot.innerText = time + " (Voľné)";
+                slot.onclick = function() {
+                    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                    slot.classList.add('selected');
+                    selectedTime = time;
+                };
+            }
+
+            grid.appendChild(slot);
+        });
+    }
+
+    function confirmBooking() {
+        const nameInput = document.getElementById('client-name').value.trim();
+        const nameParts = nameInput.split(/\s+/);
+        
+        const phoneInput = document.getElementById('client-phone').value.trim();
+        const cleanPhone = phoneInput.replace(/\s+/g, '');
+        const phoneRegex = /^\+421\d{9}$/;
+
+        if (!nameInput || nameParts.length < 2) {
+            alert("Prosím, zadaj celé meno aj priezvisko (napr. Peter Mrkvička).");
+            return;
+        }
+
+        if (!phoneRegex.test(cleanPhone)) {
+            alert("Prosím, zadaj platné telefónne číslo vo formáte +421 (napr. +421901234567).");
+            return;
+        }
+
+        if (!selectedDateStr) {
+            alert("Prosím, vyber dátum kliknutím v kalendári.");
+            return;
+        }
+        if (!selectedTime) {
+            alert("Prosím, vyber si niektorý z voľných časov.");
+            return;
+        }
+
+        document.getElementById('booking-screen').style.display = 'none';
+        document.getElementById('success-screen').style.display = 'block';
+        document.getElementById('back-button-container').style.display = 'none';
+
+        document.getElementById('res-name').innerText = nameInput;
+        document.getElementById('res-date').innerText = selectedDateStr;
+        document.getElementById('res-time').innerText = selectedTime;
+    }
+
+    renderCalendar();
+</script>
+
+</body>
+</html>
